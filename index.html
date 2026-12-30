@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312261f'/><path d='M4 20q6-8 12 0t12 0' stroke='%234fc3d0' stroke-width='4' fill='none'/><path d='M16 4v24' stroke='%23ffb238' stroke-width='4'/></svg>">
 <link rel="stylesheet" href="style.css"></head><body>
 <canvas id="c" aria-label="3D"></canvas>
+<div id="vig"></div>
 <div id="hud" hidden>
   <button id="bPause" class="ib" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button id="bCam" class="ib" aria-label="Камера"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
@@ -22,10 +23,11 @@
   <div id="pad" class="tc"><i id="knob"></i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
   <button id="bHorn" class="tc car" data-ru="Сигнал" data-uz="Signal"></button>
   <button id="bHand" class="tc car" data-ru="Ручник" data-uz="Qo‘l tormozi"></button>
+  <button id="bNit" class="tc car" aria-label="Нитро"><svg viewBox="0 0 24 24"><path d="M13 2L5 13.500h6L10 22l9-12h-6.500z"/></svg></button>
   <button id="bBrake" class="tc" data-ru="Тормоз" data-uz="Tormoz"></button>
   <button id="bGas" class="tc" data-ru="Газ" data-uz="Gaz"></button>
   <div id="toast" role="status"></div>
 </div>
 <main id="ui"><section id="load"><h1 data-ru="Вдоль сая" data-uz="Soy Bo‘ylab"></h1><p id="ltxt">Загружаю город… / Shahar yuklanmoqda…</p><i><u id="lbar"></u></i></section></main>
-<script src="three.min.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="gfx.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
