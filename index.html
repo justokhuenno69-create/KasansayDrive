@@ -1,33 +1,27 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Вдоль сая: Касансай</title>
+<title>Вдоль сая: оживи Касансай</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="description" content="Бесплатная 3D-игра в браузере: настоящие улицы города Касансай, такси, гонки, экзамен на права и прогулки.">
-<meta property="og:title" content="Вдоль сая: 3D-игра о городе Касансай">
-<meta property="og:description" content="Настоящие улицы Касансая. Играйте бесплатно с телефона или компьютера.">
-<meta name="theme-color" content="#12261f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312261f'/><path d='M4 20q6-8 12 0t12 0' stroke='%234fc3d0' stroke-width='4' fill='none'/><path d='M16 4v24' stroke='%23ffb238' stroke-width='4'/></svg>">
+<meta name="description" content="Бесплатная игра в браузере. Возите соседям лепёшки, воду и саженцы, и махалли Касансая зацветут.">
+<meta property="og:title" content="Вдоль сая: оживи Касансай"><meta property="og:description" content="Добрые дела на настоящих улицах Касансая.">
+<meta name="theme-color" content="#1f3f8f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'><circle r='16' fill='%231f3f8f'/><g fill='%23f6ecd6'><ellipse rx='4' ry='6' cy='-7'/><ellipse rx='4' ry='6' cy='-7' transform='rotate(72)'/><ellipse rx='4' ry='6' cy='-7' transform='rotate(144)'/><ellipse rx='4' ry='6' cy='-7' transform='rotate(216)'/><ellipse rx='4' ry='6' cy='-7' transform='rotate(288)'/></g><circle r='3.500' fill='%23f2b134'/></svg>">
 <link rel="stylesheet" href="style.css"></head><body>
-<canvas id="c" aria-label="3D"></canvas>
-<div id="vig"></div>
+<canvas id="c" aria-label="3D"></canvas><div id="vig"></div>
 <div id="hud" hidden>
-  <button id="bPause" class="ib" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button id="bCam" class="ib" aria-label="Камера"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-  <div id="stat"><b id="money"></b><span id="lic"></span></div>
-  <div id="stat2"><label><span data-ru="Метан" data-uz="Metan"></span><i><u id="fuel"></u></i></label><label><span data-ru="Кузов" data-uz="Kuzov"></span><i><u id="hp"></u></i></label></div>
-  <button id="mm" aria-label="Карта"><canvas id="mini" width="208" height="208"></canvas></button>
-  <div id="goal" hidden></div>
-  <div id="street"></div>
-  <div id="spd"><b id="kmh">0</b><small id="lim">60</small></div>
+  <button id="bBook" class="pl" aria-label="Тетрадь"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg></button>
+  <canvas id="ribbon"></canvas>
+  <button id="bMap" class="pl" aria-label="Карта"><svg viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></button>
+  <div id="street"></div><div id="task" hidden></div><div id="toast" role="status"></div>
+  <div id="wheel"><svg id="wheelr" viewBox="-100 -100 200 200"></svg><b id="kmh">0</b></div>
   <button id="bAct" hidden></button>
-  <div id="pad" class="tc"><i id="knob"></i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-  <button id="bHorn" class="tc car" data-ru="Сигнал" data-uz="Signal"></button>
-  <button id="bHand" class="tc car" data-ru="Ручник" data-uz="Qo‘l tormozi"></button>
-  <button id="bNit" class="tc car" aria-label="Нитро"><svg viewBox="0 0 24 24"><path d="M13 2L5 13.500h6L10 22l9-12h-6.500z"/></svg></button>
-  <button id="bBrake" class="tc" data-ru="Тормоз" data-uz="Tormoz"></button>
-  <button id="bGas" class="tc" data-ru="Газ" data-uz="Gaz"></button>
-  <div id="toast" role="status"></div>
+  <button id="bCam" class="pl s" aria-label="Камера"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button>
+  <button id="bHorn" class="pl s" aria-label="Сигнал"><svg viewBox="0 0 24 24"><path d="M4 10v4l5 1 9 5V4L9 9zM21 9v6"/></svg></button>
+  <button id="bBrake" class="ped" data-ru="Стоп" data-uz="To‘xta"></button>
+  <button id="bGas" class="ped" data-ru="Едем" data-uz="Ketdik"></button>
 </div>
-<main id="ui"><section id="load"><h1 data-ru="Вдоль сая" data-uz="Soy Bo‘ylab"></h1><p id="ltxt">Загружаю город… / Shahar yuklanmoqda…</p><i><u id="lbar"></u></i></section></main>
+<main id="ui"><section id="load"><h1>Вдоль сая</h1><p id="ltxt">Раскладываем карту Касансая… / Kosonsoy xaritasi ochilmoqda…</p><i><u id="lbar"></u></i></section></main>
+<script>{// роспись блюда: рисуется кодом
+const q=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('');document.getElementById('wheelr').innerHTML=`<circle r="98" fill="#f6ecd6" stroke="#1f3f8f" stroke-width="4"/><circle r="86" fill="none" stroke="#1f3f8f" stroke-width="2"/>${q(20,a=>`<path d="M0-94q5 5 0 9q-5-4 0-9" transform="rotate(${a})" fill="#1f3f8f"/>`)}${q(10,a=>`<path d="M0-82C16-66 12-50 0-42C-12-50-16-66 0-82" transform="rotate(${a})" fill="#1f3f8f"/><path d="M0-74C7-65 6-56 0-51C-6-56-7-65 0-74" transform="rotate(${a})" fill="#6fa3cf"/>`)}${q(10,a=>`<circle cy="-76" r="4" transform="rotate(${a+18})" fill="#b3303f"/>`)}<circle r="38" fill="#f6ecd6" stroke="#1f3f8f" stroke-width="4"/><path d="M0-96l7 14h-14z" fill="#b3303f"/>`}</script>
 <script src="three.min.js"></script><script src="gfx.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
