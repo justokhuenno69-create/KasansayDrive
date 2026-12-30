@@ -201,11 +201,14 @@ function buildWorld(M,scene){
 }
 
 // ---------- машины и люди ----------
-const CARS=[ // размеры примерные, названия придуманы
- {id:0,n:'Asalari',ru:'маленькая и юркая',uz:'kichkina va chaqqon',L:3.5,W:1.55,H:1.56,hh:.93,th:1,A:.24,B:.4,C:.93,D:.985,wb:2.34,acc:13,vm:120,br:7.8,need:0,c:0xe9a23b},
- {id:1,n:'Qaldirg‘och',ru:'фургончик, груз почти не качает',uz:'furgon, yuk kam chayqaladi',L:3.8,W:1.5,H:1.92,hh:1.08,th:1.1,A:.05,B:.2,C:.97,D:.992,wb:1.95,acc:19,vm:105,br:6.6,need:4,soft:.6,c:0x3f7fa6},
- {id:2,n:'Kiyik',ru:'длинная, мягкий ход',uz:'uzun, yumshoq yuradi',L:4.45,W:1.74,H:1.5,hh:.95,th:1.05,A:.29,B:.44,C:.7,D:.84,wb:2.62,acc:11.5,vm:140,br:7.8,need:12,soft:.8,c:0xb3303f},
- {id:3,n:'Tog‘ echkisi',ru:'не боится грунта',uz:'tuproq yo‘ldan qo‘rqmaydi',L:4.2,W:1.8,H:1.7,hh:1.08,th:1.14,A:.27,B:.42,C:.92,D:.98,wb:2.55,acc:10.5,vm:135,br:7.9,need:26,off:1,c:0x5a7f4a}];
+const CARS=[ // размеры примерные, облик и названия придуманы
+ {id:0,n:'Asalari',ru:'маленькая и юркая',uz:'kichkina va chaqqon',L:3.5,W:1.55,H:1.56,hh:.93,th:1,A:.24,B:.4,C:.93,D:.985,wb:2.34,acc:13,vm:120,br:7.8,need:0,c:0xe9a23b,f:1},
+ {id:1,n:'Qaldirg‘och',ru:'фургончик, груз почти не качает',uz:'furgon, yuk kam chayqaladi',L:3.8,W:1.5,H:1.92,hh:1.08,th:1.1,A:.05,B:.2,C:.97,D:.992,wb:1.95,acc:19,vm:105,br:6.6,need:3,soft:.6,c:0x3f7fa6,f:1},
+ {id:2,n:'Kiyik',ru:'длинный седан, мягкий ход',uz:'uzun sedan, yumshoq yuradi',L:4.45,W:1.74,H:1.5,hh:.95,th:1.05,A:.29,B:.44,C:.7,D:.84,wb:2.62,acc:11.5,vm:140,br:7.8,need:12,soft:.8,c:0xb3303f,f:0},
+ {id:3,n:'Tog‘ echkisi',ru:'не боится грунта',uz:'tuproq yo‘ldan qo‘rqmaydi',L:4.2,W:1.8,H:1.7,hh:1.08,th:1.14,A:.27,B:.42,C:.92,D:.98,wb:2.55,acc:10.5,vm:135,br:7.9,need:26,off:1,c:0x5a7f4a,f:2},
+ {id:4,n:'Kaptar',ru:'компактный седан, хорошо тормозит',uz:'ixcham sedan, yaxshi to‘xtaydi',L:4,W:1.62,H:1.48,hh:.92,th:1.02,A:.27,B:.42,C:.72,D:.86,wb:2.45,acc:12,vm:130,br:8.6,need:7,soft:.9,c:0xefe4cc,f:0},
+ {id:5,n:'Karvon',ru:'пикап, возит без потерь и по грунту',uz:'pikap, yo‘lsizda ham yuradi',L:4.75,W:1.78,H:1.7,hh:1.06,th:1.08,A:.25,B:.36,C:.55,D:.6,wb:2.95,acc:12.5,vm:125,br:7.2,need:18,soft:.7,off:1,bed:1,c:0x8a5a3a,f:2},
+ {id:6,n:'Humo',ru:'быстрая и низкая, груз любит плавность',uz:'tez va past, yuk ohistalikni sevadi',L:4.6,W:1.84,H:1.36,hh:.86,th:1,A:.32,B:.5,C:.7,D:.9,wb:2.72,acc:7,vm:170,br:8.8,need:36,c:0x1f4f8f,f:0}];
 function carParts(c){const L=c.L/2,wr=c.H>1.8?.29:.315,F=u=>L-u*c.L,zf=c.wb/2+.04,zr=-c.wb/2+.04,van=c.H>1.8;
   const T=[[0,c.hh-.34],[.012,c.hh-.2],[.04,c.hh-.1],[Math.max(.06,c.A*.55),c.hh-.035],[c.A,c.hh+.03],[lerp(c.A,c.B,.5),lerp(c.hh+.03,c.H-.05,.56)],[c.B,c.H-.055],[lerp(c.B,c.C,.22),c.H-.008],[lerp(c.B,c.C,.6),c.H],[c.C,c.H-.06],[lerp(c.C,c.D,.55),lerp(c.H-.06,c.th,.5)],[c.D,c.th],[.988,c.th-.05],[1,c.th-.2]].filter((p,i,A)=>!i||p[0]>A[i-1][0]+.002);
   const top=u=>{let i=1;while(i<T.length-1&&T[i][0]<u)i++;const p=T[i-1],q=T[i],k=clamp((u-p[0])/(q[0]-p[0]),0,1);return lerp(p[1],q[1],k)},half=u=>c.W/2*(1-(van?.1:.24)*Math.pow(Math.max(0,1-u/.13),2.2)-(van?.05:.15)*Math.pow(Math.max(0,1-(1-u)/.12),2.2)),low=u=>.19+.12*Math.pow(Math.max(0,1-Math.min(u,1-u)/.09),1.6);
@@ -218,8 +221,8 @@ function carParts(c){const L=c.L/2,wr=c.H>1.8?.29:.315,F=u=>L-u*c.L,zf=c.wb/2+.0
   {const p=gg.attributes.position,n=nr;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+n.getX(i)*.004,p.getY(i)+n.getY(i)*.004,p.getZ(i)+n.getZ(i)*.004);gg.setAttribute('normal',nr)}
   const gl=[gg];
   const d=new Geo,x=c.W/2,dk=hex(0x14171a),xf=half(.012),xr=half(.988),yh=c.hh-.29,yr=c.th-.34;
-  d.box(0,yh-.02,L-.045,c.W*(van?.5:.44),.13,.1,0,dk);d.box(0,yh+.035,L-.035,c.W*.4,.018,.1,0,hex(0xc8ced2));d.box(0,.27,L-.035,c.W*.52,.13,.1,0,dk);d.box(0,.27,-L+.03,c.W*.6,.09,.1,0,dk);d.box(0,.17,0,c.W*.8,.1,c.L*.84,0,dk);
-  for(const k of[-1,1]){d.box(k*xf*.82,yh+.005,L-.1,.34,.12,.14,k*.42,[.93,.95,.93]);d.box(k*xf*.82,yh-.012,L-.106,.375,.155,.14,k*.42,dk);d.box(k*xf*.74,yh+.03,L-.093,.1,.075,.15,k*.42,[.55,.6,.63]);d.box(k*xf*.78,.31,L-.075,.13,.08,.1,k*.25,[.9,.9,.84]);
+  if(c.f===2){d.box(0,yh-.13,L-.03,c.W*.56,.27,.1,0,dk);for(let i=0;i<5;i++)d.box((i-2)*c.W*.1,yh-.11,L-.02,.035,.23,.1,0,hex(0xb9bfc2))}else if(c.f===1){d.box(0,yh-.02,L-.045,c.W*.3,.08,.1,0,dk);d.box(0,yh-.12,L-.03,c.W*.5,.03,.1,0,hex(0xc8ced2))}else{d.box(0,yh-.02,L-.045,c.W*.46,.11,.1,0,dk);d.box(0,yh+.03,L-.035,c.W*.42,.018,.1,0,hex(0xc8ced2))}d.box(0,.27,L-.035,c.W*.52,.13,.1,0,dk);d.box(0,.27,-L+.03,c.W*.6,.09,.1,0,dk);d.box(0,.17,0,c.W*.8,.1,c.L*.84,0,dk);
+  for(const k of[-1,1]){if(c.f===1){const q=(r,z,col)=>{const y=new THREE.CylinderGeometry(r,r,.16,16);y.rotateX(Math.PI/2);d.add(y,col,mat4(k*xf*.76,yh+.03,L-.1+z))};q(.15,0,hex(0xc8ced2));q(.125,.012,[.95,.94,.84]);q(.055,.02,[.6,.62,.6])}else{d.box(k*xf*.82,yh+.005,L-.1,.34,.12,.14,k*.42,[.93,.95,.93]);d.box(k*xf*.82,yh-.012,L-.106,.375,.155,.14,k*.42,dk);d.box(k*xf*.74,yh+.03,L-.093,.1,.075,.15,k*.42,[.55,.6,.63]);}if(c.bed&&k>0){const b=c.L*(1-c.D)-.2;d.box(0,c.th-.03,-L+b/2+.1,c.W*.78,.065,b,0,hex(0x1a1c20));for(const m of[-1,1])d.box(m*c.W*.42,c.th+.02,-L+b/2+.1,.06,.07,b,0,dk)}d.box(k*xf*.78,.31,L-.075,.13,.08,.1,k*.25,[.9,.9,.84]);
     d.box(k*xr*.84,yr,-L+.06,.27,van?.34:.27,.15,k*-.28,[.62,.02,.015]);d.box(k*xr*.8,yr+.07,-L+.052,.2,.07,.15,k*-.28,[.95,.35,.3]);d.box(k*(x+.09),c.hh+.03,F(lerp(c.A,c.B,.45)),.17,.12,.08,0,dk);d.box(k*(x-.03),c.hh+.05,F(lerp(c.A,c.B,.45)),.14,.04,.05,0,dk);
     for(const u of[mid+.02,lerp(c.C,c.D,.15)])d.box(k*(x*.985),c.hh-.13,F(u-.02),.03,.03,.15,0,hex(0xb9bfc2));d.box(k*x*.985,.27,F(mid),.02,c.hh-.32,.012,0,dk);d.box(k*x*.972,.24,(zf+zr)/2,.05,.05,c.wb-.85,0,dk);
     for(const z of[zf,zr]){const a=new THREE.CylinderGeometry(wr+.065,wr+.065,.22,20);a.rotateZ(Math.PI/2);d.add(a,[.006,.006,.007],mat4(k*(x-.104),wr+.068,z))}}

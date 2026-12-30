@@ -24,5 +24,5 @@
 <main id="ui"><section id="load"><h1>Вдоль сая</h1><p id="ltxt">Раскладываем карту Касансая… / Kosonsoy xaritasi ochilmoqda…</p><i><u id="lbar"></u></i></section></main>
 <script>{// роспись блюда: рисуется кодом
 const q=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('');document.getElementById('wheelr').innerHTML=`<circle r="98" fill="#f6ecd6" stroke="#1f3f8f" stroke-width="4"/><circle r="86" fill="none" stroke="#1f3f8f" stroke-width="2"/>${q(20,a=>`<path d="M0-94q5 5 0 9q-5-4 0-9" transform="rotate(${a})" fill="#1f3f8f"/>`)}${q(10,a=>`<path d="M0-82C16-66 12-50 0-42C-12-50-16-66 0-82" transform="rotate(${a})" fill="#1f3f8f"/><path d="M0-74C7-65 6-56 0-51C-6-56-7-65 0-74" transform="rotate(${a})" fill="#6fa3cf"/>`)}${q(10,a=>`<circle cy="-76" r="4" transform="rotate(${a+18})" fill="#b3303f"/>`)}<circle r="38" fill="#f6ecd6" stroke="#1f3f8f" stroke-width="4"/><path d="M0-96l7 14h-14z" fill="#b3303f"/>`}</script>
-<script src="three.min.js"></script><script src="gfx.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="peerjs.min.js"></script><script src="gfx.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
